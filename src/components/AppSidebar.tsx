@@ -13,7 +13,7 @@ import {
 const menuItems = [
   { path: "/", label: "Dashboard", icon: IconDashboard },
   { path: "/pacientes", label: "Pacientes", icon: IconPacientes },
-  { path: "/solicitacoes", label: "Solicitações", icon: IconSolicitacoes },
+  { path: "/gestao", label: "Gestão de Fila", icon: IconSolicitacoes },
   { path: "/auditoria", label: "Auditoria", icon: IconAuditoria },
 ];
 

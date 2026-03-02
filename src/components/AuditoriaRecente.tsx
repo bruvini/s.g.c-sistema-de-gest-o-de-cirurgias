@@ -1,8 +1,28 @@
-import { auditoriaMock } from "@/data/mock";
+import { useAuditoriaRecente } from "@/hooks/useFirestore";
 import { IconRelogio } from "./icons/SvgIcons";
+import EstadoVazio from "./EstadoVazio";
 
 const AuditoriaRecente = () => {
-  const recentes = [...auditoriaMock].reverse().slice(0, 5);
+  const { registros, carregando } = useAuditoriaRecente(5);
+
+  if (carregando) {
+    return (
+      <div className="bg-card rounded-lg border p-8 text-center">
+        <p className="text-sm text-muted-foreground">Carregando atividade...</p>
+      </div>
+    );
+  }
+
+  if (registros.length === 0) {
+    return (
+      <div className="bg-card rounded-lg border">
+        <div className="p-5 border-b">
+          <h3 className="text-sm font-semibold text-foreground">Atividade Recente</h3>
+        </div>
+        <EstadoVazio mensagem="Nenhuma atividade registrada" />
+      </div>
+    );
+  }
 
   return (
     <div className="bg-card rounded-lg border">
@@ -10,7 +30,7 @@ const AuditoriaRecente = () => {
         <h3 className="text-sm font-semibold text-foreground">Atividade Recente</h3>
       </div>
       <div className="divide-y">
-        {recentes.map((r) => (
+        {registros.map((r) => (
           <div key={r.id} className="p-4">
             <div className="flex items-start gap-3">
               <div className="mt-0.5 text-muted-foreground">
