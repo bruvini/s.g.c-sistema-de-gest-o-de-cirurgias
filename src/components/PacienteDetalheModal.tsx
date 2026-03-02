@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { Solicitacao, STATUS_LABELS, PRIORIDADE_LABELS } from "@/types";
 import { useAuditoria, buscarPaciente } from "@/hooks/useFirestore";
 import type { Paciente, RegistroAuditoria } from "@/types";
@@ -24,11 +24,15 @@ const PacienteDetalheModal = ({ solicitacao, aberto, onFechar }: Props) => {
     }
   }, [solicitacao?.pacienteId]);
 
-  if (!aberto || !solicitacao) return null;
-
-  const todosRegistros = [...auditoriaSolicitacao, ...auditoriaPaciente].sort(
-    (a, b) => (b.dataHora > a.dataHora ? 1 : -1)
+  const todosRegistros = useMemo(
+    () =>
+      [...auditoriaSolicitacao, ...auditoriaPaciente].sort((a, b) =>
+        b.dataHora > a.dataHora ? 1 : -1
+      ),
+    [auditoriaSolicitacao, auditoriaPaciente]
   );
+
+  if (!aberto || !solicitacao) return null;
 
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-end">
