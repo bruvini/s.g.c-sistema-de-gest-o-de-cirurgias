@@ -1,19 +1,14 @@
-import { StatusSolicitacao, STATUS_LABELS } from "@/types";
+import { STATUS_LABELS, STATUS_DESCRICOES, STATUS_ORDER, StatusSolicitacao } from "@/types";
 
-const etapas: { status: StatusSolicitacao; descricao: string }[] = [
-  { status: "cadastrado", descricao: "Solicitação registrada no sistema" },
-  { status: "aguardando_sms", descricao: "Enviada para análise da SMS" },
-  { status: "aprovado_sms", descricao: "Aprovada pela SMS (com nº SISREG)" },
-  { status: "aguardando_ses", descricao: "Encaminhada para a SES" },
-  { status: "autorizado_agendamento", descricao: "Autorizada para agendar cirurgia" },
-];
-
-const dotColor: Record<string, string> = {
-  cadastrado: "bg-primary",
-  aguardando_sms: "bg-status-aguardando-sms",
-  aprovado_sms: "bg-status-aprovado",
-  aguardando_ses: "bg-status-aguardando-ses",
-  autorizado_agendamento: "bg-status-autorizado",
+const dotColor: Record<StatusSolicitacao, string> = {
+  CADASTRADOS: "bg-primary",
+  AGUARDA_RETORNO_SMS: "bg-status-aguardando-sms",
+  RETORNO_AMBULATORIO: "bg-accent",
+  RETORNO_INVESTIGACAO: "bg-status-aguardando-ses",
+  NEGADOS_SMS: "bg-destructive",
+  AGUARDA_RETORNO_SES: "bg-status-aguardando-sms",
+  NEGADOS_SES: "bg-destructive",
+  AUTORIZADOS_SES: "bg-status-autorizado",
 };
 
 interface StatusTimelineProps {
@@ -21,33 +16,33 @@ interface StatusTimelineProps {
 }
 
 const StatusTimeline = ({ statusAtual }: StatusTimelineProps) => {
-  const indexAtual = statusAtual ? etapas.findIndex((e) => e.status === statusAtual) : -1;
+  const indexAtual = statusAtual ? STATUS_ORDER.indexOf(statusAtual) : -1;
 
   return (
     <div className="bg-card rounded-lg border p-5">
       <h3 className="text-sm font-semibold text-foreground mb-4">Fluxo de Status</h3>
       <div className="space-y-3">
-        {etapas.map((etapa, i) => {
+        {STATUS_ORDER.map((status, i) => {
           const atingido = i <= indexAtual;
           return (
-            <div key={etapa.status} className="flex items-start gap-3">
+            <div key={status} className="flex items-start gap-3">
               <div className="flex flex-col items-center">
                 <div
                   className={`w-3 h-3 rounded-full border-2 ${
                     atingido
-                      ? `${dotColor[etapa.status]} border-transparent`
+                      ? `${dotColor[status]} border-transparent`
                       : "bg-transparent border-muted-foreground/30"
                   }`}
                 />
-                {i < etapas.length - 1 && (
+                {i < STATUS_ORDER.length - 1 && (
                   <div className={`w-0.5 h-6 ${atingido ? "bg-primary/30" : "bg-border"}`} />
                 )}
               </div>
               <div className="-mt-0.5">
                 <p className={`text-sm font-medium ${atingido ? "text-foreground" : "text-muted-foreground"}`}>
-                  {STATUS_LABELS[etapa.status]}
+                  {STATUS_LABELS[status]}
                 </p>
-                <p className="text-xs text-muted-foreground">{etapa.descricao}</p>
+                <p className="text-xs text-muted-foreground">{STATUS_DESCRICOES[status]}</p>
               </div>
             </div>
           );

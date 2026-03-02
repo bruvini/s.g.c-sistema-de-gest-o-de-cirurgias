@@ -3,23 +3,25 @@
 export type PerfilAcesso = "administrativo" | "coordenacao" | "enfermeiro_gestor";
 
 export type StatusSolicitacao =
-  | "cadastrado"
-  | "aguardando_sms"
-  | "aprovado_sms"
-  | "negado_sms"
-  | "aguardando_ses"
-  | "autorizado_agendamento";
+  | "CADASTRADOS"
+  | "AGUARDA_RETORNO_SMS"
+  | "RETORNO_AMBULATORIO"
+  | "RETORNO_INVESTIGACAO"
+  | "NEGADOS_SMS"
+  | "AGUARDA_RETORNO_SES"
+  | "NEGADOS_SES"
+  | "AUTORIZADOS_SES";
 
 export type Prioridade = "normal" | "urgente" | "emergencia";
 
 export interface Paciente {
   id: string;
   nomeCompleto: string;
-  cns: string; // Cartão Nacional de Saúde
+  cns: string;
   cidadeResidencia: string;
   dataNascimento: string; // DD/MM/AAAA
   nomeMae: string;
-  criadoEm: string;
+  criadoEm: string; // DD/MM/AAAA HH:mm:ss
   atualizadoEm: string;
 }
 
@@ -28,7 +30,7 @@ export interface Solicitacao {
   pacienteId: string;
   pacienteNome: string;
   origem: string;
-  dataSolicitacao: string; // DD/MM/AAAA
+  dataSolicitacao: string;
   numeroAtendimentoAmbulatorial: string;
   numeroProntuarioMVPEP: string;
   numeroProcedimentoSIGTAP: string;
@@ -62,31 +64,38 @@ export interface Usuario {
   perfil: PerfilAcesso;
 }
 
-export interface MetricasDashboard {
-  totalPacientes: number;
-  totalSolicitacoes: number;
-  solicitacoesAtivas: number;
-  porStatus: Record<StatusSolicitacao, number>;
-  pacientesComPrioridade: number;
-}
-
 export const STATUS_LABELS: Record<StatusSolicitacao, string> = {
-  cadastrado: "Cadastrado",
-  aguardando_sms: "Aguardando SMS",
-  aprovado_sms: "Aprovado SMS",
-  negado_sms: "Negado SMS",
-  aguardando_ses: "Aguardando SES",
-  autorizado_agendamento: "Autorizado p/ Agendamento",
+  CADASTRADOS: "Cadastrados",
+  AGUARDA_RETORNO_SMS: "Aguarda Retorno SMS",
+  RETORNO_AMBULATORIO: "Retorno Ambulatório",
+  RETORNO_INVESTIGACAO: "Retorno Investigação",
+  NEGADOS_SMS: "Negados SMS",
+  AGUARDA_RETORNO_SES: "Aguarda Retorno SES",
+  NEGADOS_SES: "Negados SES",
+  AUTORIZADOS_SES: "Autorizados SES",
 };
 
-export const STATUS_COLORS: Record<StatusSolicitacao, string> = {
-  cadastrado: "bg-status-cadastrado",
-  aguardando_sms: "bg-status-aguardando-sms",
-  aprovado_sms: "bg-status-aprovado",
-  negado_sms: "bg-status-negado",
-  aguardando_ses: "bg-status-aguardando-ses",
-  autorizado_agendamento: "bg-status-autorizado",
+export const STATUS_DESCRICOES: Record<StatusSolicitacao, string> = {
+  CADASTRADOS: "Pacientes cadastrados sem solicitações ativas",
+  AGUARDA_RETORNO_SMS: "Aguardando devolutiva da SMS",
+  RETORNO_AMBULATORIO: "Pendências a resolver no ambulatório",
+  RETORNO_INVESTIGACAO: "Divergência de dados para resolução interna",
+  NEGADOS_SMS: "Negados pela SMS",
+  AGUARDA_RETORNO_SES: "Aprovados SMS, aguardando autorização SES",
+  NEGADOS_SES: "Negados pela SES",
+  AUTORIZADOS_SES: "Prontos para distribuição e marcação cirúrgica",
 };
+
+export const STATUS_ORDER: StatusSolicitacao[] = [
+  "CADASTRADOS",
+  "AGUARDA_RETORNO_SMS",
+  "RETORNO_AMBULATORIO",
+  "RETORNO_INVESTIGACAO",
+  "NEGADOS_SMS",
+  "AGUARDA_RETORNO_SES",
+  "NEGADOS_SES",
+  "AUTORIZADOS_SES",
+];
 
 export const PRIORIDADE_LABELS: Record<Prioridade, string> = {
   normal: "Normal",

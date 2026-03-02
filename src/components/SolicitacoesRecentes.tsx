@@ -1,11 +1,30 @@
-import { solicitacoesMock } from "@/data/mock";
+import { useSolicitacoes } from "@/hooks/useFirestore";
 import StatusBadge from "./StatusBadge";
 import { PRIORIDADE_LABELS } from "@/types";
+import EstadoVazio from "./EstadoVazio";
 
 const SolicitacoesRecentes = () => {
-  const recentes = [...solicitacoesMock]
-    .sort((a, b) => b.criadoEm.localeCompare(a.criadoEm))
-    .slice(0, 5);
+  const { solicitacoes, carregando } = useSolicitacoes();
+  const recentes = solicitacoes.slice(0, 5);
+
+  if (carregando) {
+    return (
+      <div className="bg-card rounded-lg border p-8 text-center">
+        <p className="text-sm text-muted-foreground">Carregando solicitações...</p>
+      </div>
+    );
+  }
+
+  if (recentes.length === 0) {
+    return (
+      <div className="bg-card rounded-lg border">
+        <div className="p-5 border-b">
+          <h3 className="text-sm font-semibold text-foreground">Solicitações Recentes</h3>
+        </div>
+        <EstadoVazio mensagem="Nenhuma solicitação encontrada" />
+      </div>
+    );
+  }
 
   return (
     <div className="bg-card rounded-lg border">

@@ -6,12 +6,14 @@ interface StatusBadgeProps {
 }
 
 const statusStyles: Record<StatusSolicitacao, string> = {
-  cadastrado: "bg-primary/10 text-primary border-primary/20",
-  aguardando_sms: "bg-status-aguardando-sms/10 text-status-aguardando-sms border-status-aguardando-sms/20",
-  aprovado_sms: "bg-status-aprovado/10 text-status-aprovado border-status-aprovado/20",
-  negado_sms: "bg-destructive/10 text-destructive border-destructive/20",
-  aguardando_ses: "bg-status-aguardando-ses/10 text-status-aguardando-ses border-status-aguardando-ses/20",
-  autorizado_agendamento: "bg-status-autorizado/10 text-status-autorizado border-status-autorizado/20",
+  CADASTRADOS: "bg-primary/10 text-primary border-primary/20",
+  AGUARDA_RETORNO_SMS: "bg-status-aguardando-sms/10 text-status-aguardando-sms border-status-aguardando-sms/20",
+  RETORNO_AMBULATORIO: "bg-accent/10 text-accent border-accent/20",
+  RETORNO_INVESTIGACAO: "bg-status-aguardando-ses/10 text-status-aguardando-ses border-status-aguardando-ses/20",
+  NEGADOS_SMS: "bg-destructive/10 text-destructive border-destructive/20",
+  AGUARDA_RETORNO_SES: "bg-status-aguardando-sms/10 text-status-aguardando-sms border-status-aguardando-sms/20",
+  NEGADOS_SES: "bg-destructive/10 text-destructive border-destructive/20",
+  AUTORIZADOS_SES: "bg-status-autorizado/10 text-status-autorizado border-status-autorizado/20",
 };
 
 const StatusBadge = ({ status, tamanho = "sm" }: StatusBadgeProps) => {

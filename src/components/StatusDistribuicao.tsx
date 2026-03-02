@@ -1,28 +1,41 @@
-import { MetricasDashboard, STATUS_LABELS, StatusSolicitacao } from "@/types";
+import { STATUS_LABELS, StatusSolicitacao, STATUS_ORDER } from "@/types";
+import { useSolicitacoes } from "@/hooks/useFirestore";
 
 const barColors: Record<StatusSolicitacao, string> = {
-  cadastrado: "bg-primary",
-  aguardando_sms: "bg-status-aguardando-sms",
-  aprovado_sms: "bg-status-aprovado",
-  negado_sms: "bg-destructive",
-  aguardando_ses: "bg-status-aguardando-ses",
-  autorizado_agendamento: "bg-status-autorizado",
+  CADASTRADOS: "bg-primary",
+  AGUARDA_RETORNO_SMS: "bg-status-aguardando-sms",
+  RETORNO_AMBULATORIO: "bg-accent",
+  RETORNO_INVESTIGACAO: "bg-status-aguardando-ses",
+  NEGADOS_SMS: "bg-destructive",
+  AGUARDA_RETORNO_SES: "bg-status-aguardando-sms",
+  NEGADOS_SES: "bg-destructive",
+  AUTORIZADOS_SES: "bg-status-autorizado",
 };
 
-interface StatusDistribuicaoProps {
-  metricas: MetricasDashboard;
-}
+const StatusDistribuicao = () => {
+  const { solicitacoes, carregando } = useSolicitacoes();
 
-const StatusDistribuicao = ({ metricas }: StatusDistribuicaoProps) => {
-  const total = metricas.totalSolicitacoes || 1;
-  const statusList = Object.entries(metricas.porStatus) as [StatusSolicitacao, number][];
+  const total = solicitacoes.length || 1;
+  const porStatus = STATUS_ORDER.map((status) => ({
+    status,
+    count: solicitacoes.filter((s) => s.status === status).length,
+  }));
+
+  if (carregando) {
+    return (
+      <div className="bg-card rounded-lg border p-5">
+        <h3 className="text-sm font-semibold text-foreground mb-4">Distribuição por Status</h3>
+        <p className="text-xs text-muted-foreground">Carregando...</p>
+      </div>
+    );
+  }
 
   return (
     <div className="bg-card rounded-lg border p-5">
       <h3 className="text-sm font-semibold text-foreground mb-4">Distribuição por Status</h3>
       <div className="space-y-3">
-        {statusList.map(([status, count]) => {
-          const pct = Math.round((count / total) * 100);
+        {porStatus.map(({ status, count }) => {
+          const pct = solicitacoes.length > 0 ? Math.round((count / total) * 100) : 0;
           return (
             <div key={status}>
               <div className="flex items-center justify-between mb-1">
